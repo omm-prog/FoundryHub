@@ -403,7 +403,7 @@ const TeamCommunity = () => {
                   onKeyDown={handleKeyDown}
                   rows={1}
                   placeholder="Message your team…"
-                  className="flex-1 bg-slate-800/60 border border-slate-700/60 focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/20 text-white placeholder-slate-600 rounded-xl px-4 py-2.5 text-sm resize-none outline-none transition-all"
+                  className="flex-1 min-w-0 bg-slate-800/60 border border-slate-700/60 focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/20 text-white placeholder-slate-600 rounded-xl px-4 py-2.5 text-sm resize-none outline-none transition-all"
                   style={{ maxHeight: '100px', overflowY: 'auto' }}
                 />
                 <button type="submit" disabled={!newMessage.trim()}

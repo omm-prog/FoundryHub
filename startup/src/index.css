@@ -446,3 +446,15 @@ button:not(:disabled) { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Responsive workspace safeguards */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .fh-founder-mobile-nav .mobile-nav { display: block; }
+}
+@media (max-width: 767px) {
+  .mobile-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .mobile-nav button { min-width: 0; }
+  .glass-card { min-width: 0; overflow-wrap: anywhere; }
+  .fixed.inset-0.z-50 > :is(div, form) { max-height: calc(100dvh - 2rem); max-width: 100%; overflow-y: auto; }
+  input:not([type=checkbox]):not([type=radio]), textarea, select { min-width: 0; font-size: 16px; }
+}

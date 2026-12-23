@@ -1095,7 +1095,7 @@ Provide a structured, insightful analysis formatted strictly as valid JSON with 
                       value={role}
                       onChange={(e) => handleRoleChange(idx, e.target.value)}
                       placeholder="e.g. Lead React Developer"
-                      className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white"
+                      className="flex-1 min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white"
                     />
                     <button
                       type="button"
@@ -1207,7 +1207,7 @@ Provide a structured, insightful analysis formatted strictly as valid JSON with 
                 </svg>
               </button>
             </div>
-            <div className="flex-1 overflow-hidden">
+            <div className="flex-1 min-w-0 overflow-hidden">
               <InvestorChat projectId={projectId} recipientId={chatRecipientId} />
             </div>
           </div>

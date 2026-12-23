@@ -237,7 +237,7 @@ export default function AICopilot() {
       {/* Floating Trigger Button */}
       <button
         onClick={() => setOpen((p) => !p)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/40 flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200"
+        className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-6 right-4 md:right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/40 flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200"
         title="FoundryHub AI Co-Pilot"
         aria-label="Open AI Co-Pilot"
       >
@@ -254,7 +254,7 @@ export default function AICopilot() {
 
       {/* Panel */}
       {open && (
-        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[580px] max-h-[80vh] bg-[#0d1117] border border-slate-700/60 rounded-2xl shadow-2xl shadow-black/50 flex flex-col overflow-hidden animate-scale-in">
+        <div className="fixed bottom-[calc(9rem+env(safe-area-inset-bottom))] md:bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[580px] max-h-[calc(100dvh-10rem)] md:max-h-[80vh] bg-[#0d1117] border border-slate-700/60 rounded-2xl shadow-2xl shadow-black/50 flex flex-col overflow-hidden animate-scale-in">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-900/60 backdrop-blur-sm flex-shrink-0">
             <div className="flex items-center gap-2.5">
