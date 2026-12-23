@@ -297,11 +297,15 @@ const FounderDashboard = ({ initialUserData }) => {
   }
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 font-sans pb-20 md:pb-0">
+    <div className="min-h-screen bg-[#030712] text-slate-100 font-sans pb-24 lg:pb-0">
       {/* Mobile bottom nav */}
-      <MobileNav />
+      <div className="fh-founder-mobile-nav lg:hidden"><MobileNav /></div>
+      <header className="lg:hidden sticky top-0 z-30 bg-slate-900 border-b border-slate-800 px-4 py-3">
+        <div className="flex items-center justify-between gap-3"><span className="font-bold text-lg">FoundryHub</span><button onClick={handleLogout} className="text-sm text-indigo-300 px-3 py-2">Sign out</button></div>
+        <nav className="flex flex-wrap gap-2 mt-2 text-xs"><a href="#investor-chats" className="px-3 py-2 rounded-lg border border-slate-700">Investor Chats</a>{investmentProjects.length > 0 && <button onClick={() => setShowInvestmentProjects(!showInvestmentProjects)} className="px-3 py-2 rounded-lg border border-slate-700">Investments ({investmentProjects.length})</button>}</nav>
+      </header>
       {/* Sidebar */}
-      <div className="fixed inset-y-0 left-0 w-64 bg-slate-900/80 backdrop-blur-md border-r border-slate-800 shadow-2xl flex flex-col justify-between">
+      <div className="hidden lg:flex fixed inset-y-0 left-0 w-64 bg-slate-900/80 backdrop-blur-md border-r border-slate-800 shadow-2xl flex-col justify-between overflow-y-auto">
         <div>
           <div className="flex items-center justify-center h-20 px-6 bg-gradient-to-r from-indigo-600 to-purple-600 shadow-md">
             <svg className="h-8 w-8 text-white mr-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -397,12 +401,12 @@ const FounderDashboard = ({ initialUserData }) => {
       </div>
 
       {/* Main Content */}
-      <div className="pl-64">
-        <main className="p-8 max-w-7xl mx-auto space-y-8">
-          <div className="bg-slate-900/40 border border-slate-800 p-8 rounded-3xl relative overflow-hidden shadow-2xl">
+      <div className="min-w-0 lg:pl-64">
+        <main className="min-w-0 p-4 sm:p-6 xl:p-8 max-w-7xl mx-auto space-y-5 sm:space-y-8">
+          <div className="bg-slate-900/40 border border-slate-800 p-5 sm:p-8 rounded-2xl relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl -z-10"></div>
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-600/5 rounded-full blur-3xl -z-10"></div>
-            <h2 className="text-3xl font-extrabold bg-gradient-to-r from-slate-100 to-slate-300 bg-clip-text text-transparent">
+            <h2 className="text-2xl sm:text-3xl break-words font-extrabold bg-gradient-to-r from-slate-100 to-slate-300 bg-clip-text text-transparent">
               Welcome back, {userData?.email?.split('@')[0]}
             </h2>
             <p className="mt-2 text-slate-400 text-sm">
@@ -410,7 +414,7 @@ const FounderDashboard = ({ initialUserData }) => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {/* Active Projects Card */}
             <div className="bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
               <div className="flex items-center space-x-4 mb-4">
@@ -482,7 +486,7 @@ const FounderDashboard = ({ initialUserData }) => {
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 mr-2"></span>
                 My Projects Seeking Investment
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {investmentProjects.length > 0 ? (
                   investmentProjects.map((project) => (
                     <div key={project.id} className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 shadow-lg flex flex-col justify-between">
@@ -601,7 +605,7 @@ const FounderDashboard = ({ initialUserData }) => {
               Collaborative Project Pods
             </h2>
             {projects.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {projects.map((project) => (
                   <div key={project.id} className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 shadow-lg flex flex-col justify-between hover:border-slate-700/80 transition-all duration-200">
                     <div className="space-y-3">
@@ -675,7 +679,7 @@ const FounderDashboard = ({ initialUserData }) => {
               }
 
               return (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                   {allOffers.map((offer) => (
                     <div
                       key={offer.id}
@@ -835,7 +839,7 @@ const FounderDashboard = ({ initialUserData }) => {
                 </div>
               )}
 
-              <div className="flex justify-end space-x-3 pt-4">
+              <div className="flex flex-wrap justify-end gap-3 pt-4">
                 <button
                   type="button"
                   onClick={() => setEditModalOpen(false)}
@@ -894,7 +898,7 @@ const FounderDashboard = ({ initialUserData }) => {
                   required
                 />
               </div>
-              <div className="flex justify-end space-x-3 pt-4">
+              <div className="flex flex-wrap justify-end gap-3 pt-4">
                 <button
                   type="button"
                   onClick={() => setCounterOfferModal({ open: false, offer: null, amount: '', equity: '' })}

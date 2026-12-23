@@ -55,10 +55,12 @@ const MobileNav = ({ items }) => {
             <button
               key={item.href}
               onClick={() => navigate(item.href)}
-              className={`flex-1 flex flex-col items-center justify-center gap-1 py-2.5 transition-all ${active ? 'opacity-100' : 'opacity-60 hover:opacity-80'}`}
+              aria-label={item.label}
+              aria-current={active ? "page" : undefined}
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-1 py-2.5 transition-all ${active ? 'opacity-100' : 'opacity-60 hover:opacity-80'}`}
             >
               {item.icon(active)}
-              <span className={`text-[9px] font-semibold ${active ? 'text-indigo-400' : 'text-slate-500'}`}>
+              <span className={`text-[11px] font-medium ${active ? 'text-indigo-400' : 'text-slate-500'}`}>
                 {item.label}
               </span>
             </button>

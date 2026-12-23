@@ -112,17 +112,17 @@ export default function FoundryHubLanding() {
   const activeRoleData = roles.find((r) => r.key === activeRole);
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 font-sans overflow-x-hidden selection:bg-indigo-500/30 selection:text-white">
+    <div className="fh-landing min-h-screen text-slate-100 font-sans overflow-x-hidden">
 
       {/* ── Ambient Background ── */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+      <div className="hidden fixed inset-0 pointer-events-none overflow-hidden -z-10">
         <div className="absolute top-[-15%] left-[-10%] w-[70%] h-[60%] rounded-full bg-indigo-500/8 blur-[140px]" />
         <div className="absolute top-[20%] right-[-15%] w-[60%] h-[55%] rounded-full bg-purple-500/7 blur-[140px]" />
         <div className="absolute bottom-[-10%] left-[20%] w-[55%] h-[40%] rounded-full bg-emerald-500/4 blur-[140px]" />
       </div>
 
       {/* ── Navigation ── */}
-      <nav className="sticky top-0 z-50 bg-[#030712]/80 backdrop-blur-xl border-b border-slate-800/50">
+      <nav className="sticky top-0 z-50 bg-[#111923]/95 backdrop-blur-xl border-b border-slate-700/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 items-center">
             {/* Logo */}
@@ -144,14 +144,16 @@ export default function FoundryHubLanding() {
             {/* CTA */}
             <div className="hidden md:flex items-center gap-3">
               <button onClick={() => navigate('/login')}
-                className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow-lg shadow-indigo-500/25 hover:scale-[1.03] active:scale-[0.97] transition-all duration-200">
+                className="fh-primary-button px-5 py-2 text-sm">
                 Get Started Free
               </button>
             </div>
 
             {/* Mobile hamburger */}
             <button onClick={() => setMobileMenuOpen((p) => !p)}
-              className="md:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors">
+              aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden min-w-11 min-h-11 p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 {mobileMenuOpen
                   ? <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -173,7 +175,7 @@ export default function FoundryHubLanding() {
             ))}
             <div className="pt-2">
               <button onClick={() => navigate('/login')}
-                className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold">
+                className="fh-primary-button w-full px-4 py-2.5 text-sm">
                 Get Started Free
               </button>
             </div>
@@ -182,27 +184,27 @@ export default function FoundryHubLanding() {
       </nav>
 
       {/* ── Hero ── */}
-      <section className="relative pt-20 pb-28 px-4 sm:px-6 lg:px-8">
+      <section className="fh-hero relative pt-20 pb-28 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/25 rounded-full px-4 py-1.5 text-xs text-indigo-300 font-medium mb-8 animate-fade-up">
+          <div className="fh-eyebrow gap-2 mb-8 animate-fade-up">
             <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
             Now with Gemini AI Co-Pilot
           </div>
 
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] mb-6 animate-fade-up delay-100">
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-6 animate-fade-up delay-100">
             Where{' '}
             <span className="gradient-text">Brilliant Minds</span>
             <br />
             Build the Future
           </h1>
 
-          <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up delay-200">
+          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up delay-200">
             FoundryHub connects <strong className="text-slate-200">founders</strong>, <strong className="text-slate-200">freelancers</strong>, <strong className="text-slate-200">investors</strong>, and <strong className="text-slate-200">early adopters</strong> in a single collaborative ecosystem powered by AI.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up delay-300">
             <button onClick={() => navigate('/login')}
-              className="group relative bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white px-10 py-4 rounded-2xl text-base font-semibold shadow-xl shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.03] active:scale-[0.97] transition-all duration-300">
+              className="fh-primary-button group relative inline-flex items-center px-8 py-3 text-base transition-all duration-200">
               <span className="flex items-center gap-2">
                 Get Started — It's Free
                 <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -225,7 +227,7 @@ export default function FoundryHubLanding() {
             { value: investedCount, suffix: 'M+', prefix: '₹', label: 'Capital Facilitated' },
           ].map(({ value, suffix, prefix, label }) => (
             <div key={label} className="space-y-1">
-              <p className="text-3xl sm:text-4xl font-extrabold text-white">
+              <p className="fh-stat-value text-3xl sm:text-4xl font-bold text-white">
                 {prefix}{value.toLocaleString()}{suffix}
               </p>
               <p className="text-xs sm:text-sm text-slate-500 font-medium">{label}</p>
@@ -235,19 +237,19 @@ export default function FoundryHubLanding() {
       </section>
 
       {/* ── Features Bento Grid ── */}
-      <section id="features" className="py-24 px-4 sm:px-6 lg:px-8">
+      <section id="features" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400 mb-3">Everything You Need</p>
-            <h2 className="text-4xl sm:text-5xl font-extrabold text-white">Built for the Entire<br /><span className="gradient-text">Startup Lifecycle</span></h2>
+            <p className="fh-section-label uppercase mb-3">Everything You Need</p>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">Built for the Entire<br /><span className="gradient-text">Startup Lifecycle</span></h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {features.map((f, i) => (
               <div key={f.title}
-                className={`glass-card p-6 hover:scale-[1.02] transition-all duration-300 cursor-default group animate-fade-up ${f.wide ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+                className={`fh-feature-card glass-card p-6 transition-all duration-300 cursor-default group animate-fade-up ${f.wide ? 'sm:col-span-2 lg:col-span-1' : ''}`}
                 style={{ animationDelay: `${i * 80}ms` }}>
-                <div className="text-3xl mb-4 group-hover:scale-110 transition-transform duration-300 inline-block">{f.icon}</div>
+                <div className="fh-icon-tile mb-5">{f.icon}</div>
                 <h3 className="text-base font-semibold text-white mb-2">{f.title}</h3>
                 <p className="text-sm text-slate-400 leading-relaxed">{f.desc}</p>
               </div>
@@ -257,11 +259,11 @@ export default function FoundryHubLanding() {
       </section>
 
       {/* ── Role Tabs ── */}
-      <section id="how-it-works" className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-900/20">
+      <section id="how-it-works" className="fh-divider-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400 mb-3">For Every Stakeholder</p>
-            <h2 className="text-4xl sm:text-5xl font-extrabold text-white">One Platform,<br /><span className="gradient-text">Four Roles</span></h2>
+            <p className="fh-section-label uppercase mb-3">For Every Stakeholder</p>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">One Platform,<br /><span className="gradient-text">Four Roles</span></h2>
           </div>
 
           {/* Role selector */}
@@ -269,7 +271,8 @@ export default function FoundryHubLanding() {
             {roles.map((r) => (
               <button key={r.key}
                 onClick={() => setActiveRole(r.key)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                aria-pressed={activeRole === r.key}
+                className={`fh-role-tab flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-all duration-200 ${
                   activeRole === r.key
                     ? `bg-gradient-to-r ${r.color} text-white shadow-lg`
                     : 'bg-slate-800/60 text-slate-400 hover:text-white hover:bg-slate-800'
@@ -316,11 +319,11 @@ export default function FoundryHubLanding() {
       </section>
 
       {/* ── Testimonials ── */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8">
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400 mb-3">Social Proof</p>
-            <h2 className="text-4xl font-extrabold text-white">Trusted by Builders</h2>
+            <p className="fh-section-label uppercase mb-3">Social Proof</p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Trusted by Builders</h2>
           </div>
           <div className="grid sm:grid-cols-3 gap-6">
             {testimonials.map((t, i) => (
@@ -342,10 +345,10 @@ export default function FoundryHubLanding() {
       </section>
 
       {/* ── Pricing ── */}
-      <section id="pricing" className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-900/20">
+      <section id="pricing" className="fh-divider-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400 mb-3">Simple Pricing</p>
+            <p className="fh-section-label uppercase mb-3">Simple Pricing</p>
             <h2 className="text-4xl font-extrabold text-white">Start Free,<br /><span className="gradient-text">Scale as You Grow</span></h2>
           </div>
           <div className="grid sm:grid-cols-3 gap-6">
@@ -355,8 +358,8 @@ export default function FoundryHubLanding() {
               { name: 'Scale', price: '₹2,499', period: '/month', features: ['Everything in Pro', 'Custom integrations', 'Dedicated account manager', 'White-label option', 'API access', 'SLA guarantee'], cta: 'Contact Sales', highlight: false },
             ].map((plan) => (
               <div key={plan.name}
-                className={`rounded-2xl p-6 flex flex-col ${plan.highlight
-                  ? 'bg-gradient-to-b from-indigo-500/20 to-purple-500/10 border-2 border-indigo-500/50 relative overflow-hidden'
+                className={`rounded-xl p-6 flex flex-col ${plan.highlight
+                  ? 'fh-pricing-featured border relative overflow-hidden'
                   : 'glass-card'}`}>
                 {plan.highlight && (
                   <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500" />
@@ -394,16 +397,16 @@ export default function FoundryHubLanding() {
       </section>
 
       {/* ── CTA Banner ── */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8">
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="glass-card p-10 sm:p-16 relative overflow-hidden animate-glow-pulse">
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/8 to-purple-500/8 pointer-events-none" />
+          <div className="glass-card p-8 sm:p-16 relative overflow-hidden">
+            <div className="absolute inset-0 pointer-events-none" />
             <h2 className="text-4xl sm:text-5xl font-extrabold text-white mb-4 relative z-10">
               Ready to <span className="gradient-text">Launch?</span>
             </h2>
             <p className="text-slate-400 mb-8 relative z-10">Join thousands of founders building the next big thing.</p>
             <button onClick={() => navigate('/signup')}
-              className="relative z-10 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white px-10 py-4 rounded-2xl text-base font-semibold shadow-xl shadow-indigo-500/30 hover:scale-[1.03] active:scale-[0.97] transition-all duration-300">
+              className="fh-primary-button relative z-10 px-8 py-3 text-base">
               Create Your Free Account
             </button>
           </div>

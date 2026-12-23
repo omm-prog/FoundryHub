@@ -20,12 +20,16 @@ const ProjectCard = ({ project, onApply, applyLoading, applied }) => {
 
   return (
     <div
-      className="glass-card p-5 flex flex-col gap-4 hover:scale-[1.01] hover:border-indigo-500/25 transition-all duration-300 cursor-pointer group"
+      role="link"
+      tabIndex={0}
+      aria-label={`View ${project.title}`}
+      onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); navigate(`/project/${project.id}`); } }}
+      className="glass-card p-5 sm:p-6 flex flex-col gap-4 hover:border-emerald-400/40 transition-colors duration-200 cursor-pointer group"
       onClick={() => navigate(`/project/${project.id}`)}
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-base font-semibold text-white leading-snug group-hover:text-indigo-300 transition-colors line-clamp-2">
+        <h3 className="text-base font-semibold text-white leading-snug group-hover:text-emerald-200 transition-colors line-clamp-2">
           {project.title}
         </h3>
         {project.category && (
@@ -36,7 +40,7 @@ const ProjectCard = ({ project, onApply, applyLoading, applied }) => {
       </div>
 
       {/* Description */}
-      <p className="text-slate-400 text-sm leading-relaxed line-clamp-2 flex-1">
+      <p className="text-slate-300 text-sm leading-relaxed line-clamp-3 flex-1">
         {project.description}
       </p>
 
@@ -44,12 +48,12 @@ const ProjectCard = ({ project, onApply, applyLoading, applied }) => {
       {project.roles?.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {project.roles.slice(0, 3).map((role, i) => (
-            <span key={i} className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full border border-slate-700/60">
+            <span key={i} className="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full border border-slate-700/60">
               {role}
             </span>
           ))}
           {project.roles.length > 3 && (
-            <span className="text-[10px] text-slate-600">+{project.roles.length - 3} more</span>
+            <span className="text-xs text-slate-500">+{project.roles.length - 3} more</span>
           )}
         </div>
       )}
@@ -57,7 +61,7 @@ const ProjectCard = ({ project, onApply, applyLoading, applied }) => {
       {/* Funding progress */}
       {fundingPercent !== null && (
         <div className="space-y-1">
-          <div className="flex justify-between text-[10px] text-slate-500">
+          <div className="flex justify-between text-xs text-slate-400">
             <span>Funding Progress</span>
             <span className="text-indigo-400 font-medium">{fundingPercent}%</span>
           </div>

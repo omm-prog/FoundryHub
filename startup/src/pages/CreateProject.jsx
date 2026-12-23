@@ -166,7 +166,7 @@ const CreateProject = () => {
                     type="text"
                     value={role}
                     onChange={(e) => handleRoleChange(index, e.target.value)}
-                    className="flex-1 bg-slate-950/60 border border-slate-800 focus:border-indigo-500 text-white placeholder-slate-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 px-4 py-3.5 text-sm transition-all"
+                    className="flex-1 min-w-0 bg-slate-950/60 border border-slate-800 focus:border-indigo-500 text-white placeholder-slate-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 px-4 py-3.5 text-sm transition-all"
                     placeholder="e.g. Frontend Engineer (React)"
                   />
                   {formData.roles.length > 1 && (
@@ -189,7 +189,7 @@ const CreateProject = () => {
               </button>
             </div>
 
-            <div className="flex justify-end space-x-3 pt-6 border-t border-slate-800">
+            <div className="flex flex-wrap justify-end gap-3 pt-6 border-t border-slate-800">
               <button
                 type="button"
                 onClick={() => navigate(-1)}
